@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Carros</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <header class="header text-white text-center py-4 mb-4">
+        <h1 class="h2 mb-1">Avaliação de Carros</h1>
+        <p class="mb-0 opacity-75">Descubra se um carro é uma boa compra com machine learning</p>
+    </header>
+
+    <main class="container">
+        <div class="row g-4 mb-4">
+
+            <!-- Formulário de avaliação -->
+            <div class="col-lg-7">
+                <div class="card custom-card h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 card-title mb-3">Características do carro</h2>
+                        <form id="form-avaliacao">
+                            <div class="mb-3">
+                                <label for="nome" class="form-label">Nome do carro</label>
+                                <input type="text" class="form-control" id="nome" maxlength="100"
+                                    placeholder="Ex.: Fiat Argo 1.0" required>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="buying" class="form-label">Preço de compra</label>
+                                    <select class="form-select" id="buying">
+                                        <option value="low">Baixo</option>
+                                        <option value="med" selected>Médio</option>
+                                        <option value="high">Alto</option>
+                                        <option value="vhigh">Muito alto</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="maint" class="form-label">Custo de manutenção</label>
+                                    <select class="form-select" id="maint">
+                                        <option value="low">Baixo</option>
+                                        <option value="med" selected>Médio</option>
+                                        <option value="high">Alto</option>
+                                        <option value="vhigh">Muito alto</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="doors" class="form-label">Portas</label>
+                                    <select class="form-select" id="doors">
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4" selected>4</option>
+                                        <option value="5more">5 ou mais</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="persons" class="form-label">Passageiros</label>
+                                    <select class="form-select" id="persons">
+                                        <option value="2">2</option>
+                                        <option value="4" selected>4</option>
+                                        <option value="more">Mais de 4</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lug_boot" class="form-label">Porta-malas</label>
+                                    <select class="form-select" id="lug_boot">
+                                        <option value="small">Pequeno</option>
+                                        <option value="med" selected>Médio</option>
+                                        <option value="big">Grande</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="safety" class="form-label">Segurança</label>
+                                    <select class="form-select" id="safety">
+                                        <option value="low">Baixa</option>
+                                        <option value="med" selected>Média</option>
+                                        <option value="high">Alta</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 mt-4" id="btn-avaliar">Avaliar carro</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultado da avaliação -->
+            <div class="col-lg-5">
+                <div class="card custom-card h-100">
+                    <div class="card-body p-4 d-flex flex-column justify-content-center text-center">
+                        <div id="resultado-vazio" class="text-muted">
+                            <p class="display-6 mb-2">🚗</p>
+                            <p class="mb-0">Preencha as características e clique em <strong>Avaliar carro</strong> para ver o resultado.</p>
+                        </div>
+                        <div id="resultado" class="d-none">
+                            <p class="text-muted mb-1">Resultado para</p>
+                            <h2 class="h4 mb-3" id="resultado-nome"></h2>
+                            <span class="badge resultado-badge" id="resultado-badge"></span>
+                            <p class="mt-3 mb-0" id="resultado-descricao"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Histórico de avaliações -->
+        <div class="card custom-card mb-5">
+            <div class="card-body p-4">
+                <h2 class="h5 card-title mb-3">Histórico de avaliações</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Carro</th>
+                                <th>Preço</th>
+                                <th>Manutenção</th>
+                                <th>Portas</th>
+                                <th>Passageiros</th>
+                                <th>Porta-malas</th>
+                                <th>Segurança</th>
+                                <th>Avaliação</th>
+                                <th>Data</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="historico"></tbody>
+                    </table>
+                </div>
+                <p id="historico-vazio" class="text-muted text-center mt-3 mb-0 d-none">Nenhuma avaliação realizada ainda.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>

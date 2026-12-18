@@ -13,6 +13,10 @@ __pycache__/
 notebook/*.pkl
 notebook/car_evaluation_golden.csv
 
+# Banco de dados local da API (criado automaticamente) e cache do PyTest
+api/database/
+.pytest_cache/
+
 # Configurações locais de editor e sistema
 .vscode/
 .DS_Store
