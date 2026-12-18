@@ -1,0 +1,16 @@
+# Ambientes virtuais
+.venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Checkpoints do Jupyter
+.ipynb_checkpoints/
+
+# Configurações locais de editor e sistema
+.vscode/
+.DS_Store
+Thumbs.db
+docs/MVP Requirements.md
