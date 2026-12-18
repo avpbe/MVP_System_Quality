@@ -9,6 +9,10 @@ __pycache__/
 # Checkpoints do Jupyter
 .ipynb_checkpoints/
 
+# Arquivos gerados ao executar o notebook (a versão usada fica na pasta api/)
+notebook/*.pkl
+notebook/car_evaluation_golden.csv
+
 # Configurações locais de editor e sistema
 .vscode/
 .DS_Store
