@@ -6,16 +6,16 @@ Sistema de **avaliação de carros** com machine learning. Um modelo de classifi
 
 ```
 MVP_System_Quality/
-├── data/                       # Datasets usados no projeto
+├── data/                              # Datasets usados no projeto
 │   └── car_evaluation.csv
-├── notebook/                   # Criação do modelo de machine learning
-│   ├── MVP_Car_Evaluation.ipynb
-│   ├── mvp_car_evaluation.py   # mesma rotina do notebook em formato de script
-│   ├── mvp_car_evaluation_poo.py  # mesma rotina organizada em classes
+├── notebook/                          # Criação do modelo de machine learning
+│   ├── MVP_Car_Evaluation_POO.ipynb   # notebook principal (código organizado em classes)
+│   ├── MVP_Car_Evaluation.ipynb       # versão complementar, no formato estruturado das aulas
+│   ├── mvp_car_evaluation_poo.py      # rotina do notebook principal em formato de script
+│   ├── mvp_car_evaluation.py          # rotina da versão estruturada em formato de script
 │   ├── Pipfile
 │   └── Pipfile.lock
-├── docs/                       # Requisitos e material de referência
-│   ├── MVP Requirements.md
+├── docs/                              # Requisitos e material de referência
 │   └── referencias/
 ├── .gitignore
 └── README.md
@@ -24,6 +24,10 @@ MVP_System_Quality/
 Nas próximas etapas serão adicionadas as pastas `api/` (back-end com o modelo embarcado e os testes PyTest) e `front/` (interface web). Cada componente tem o seu próprio ambiente, para poder ser executado de forma independente.
 
 ## Notebook de machine learning
+
+O notebook principal é o **[MVP_Car_Evaluation_POO.ipynb](notebook/MVP_Car_Evaluation_POO.ipynb)**. Ele descreve todo o processo de criação do modelo (carga, análise exploratória, pré-processamento, modelagem, otimização, avaliação e exportação) com o código organizado nas classes `Carregador`, `PreProcessador`, `Modelo` e `Avaliador`.
+
+O [MVP_Car_Evaluation.ipynb](notebook/MVP_Car_Evaluation.ipynb) é uma versão complementar, com os mesmos resultados, escrita no formato estruturado (célula a célula) usado nas aulas da disciplina.
 
 ### Executando no Google Colab
 
@@ -44,21 +48,20 @@ pipenv install
 pipenv --venv
 ```
 
-No VS Code, abra o `MVP_Car_Evaluation.ipynb`, clique em **Select Kernel** e escolha o ambiente com o nome `notebook-...` criado pelo pipenv.
+No VS Code, abra o notebook, clique em **Select Kernel** e escolha o ambiente com o nome `notebook-...` criado pelo pipenv.
 
-### Executando o script
+### Executando os scripts
 
-O arquivo `mvp_car_evaluation.py` contém a mesma rotina do notebook, sem as células de texto. Os resultados são exibidos em tabelas no terminal e os gráficos abrem em janelas (feche cada janela para o script continuar).
+Os scripts contêm a mesma rotina dos notebooks, sem as células de texto, e exibem os resultados em tabelas no terminal.
 
 ```bash
 cd notebook
+
+# Rotina do notebook principal (classes), sem gráficos
+pipenv run python mvp_car_evaluation_poo.py
+
+# Rotina da versão estruturada; os gráficos abrem em janelas (feche cada uma para continuar)
 pipenv run python mvp_car_evaluation.py
 ```
 
-O arquivo `mvp_car_evaluation_poo.py` traz a mesma rotina organizada em classes (`Carregador`, `PreProcessador`, `Modelo` e `Avaliador`), seguindo o padrão de orientação a objetos visto na disciplina. Ele exibe os resultados apenas em tabelas, sem gráficos.
-
-```bash
-pipenv run python mvp_car_evaluation_poo.py
-```
-
-Ao final, o notebook e o script geram os arquivos `car_evaluation_model.pkl` (modelo treinado) e `car_evaluation_golden.csv` (conjunto de teste para o PyTest) na pasta em que foram executados.
+Ao final, os notebooks e os scripts geram os arquivos `car_evaluation_model.pkl` (modelo treinado) e `car_evaluation_golden.csv` (conjunto de teste para o PyTest) na pasta em que foram executados.
