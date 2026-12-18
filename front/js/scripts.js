@@ -62,17 +62,46 @@ const postAvaliacao = async (event) => {
 };
 
 /**
- * Carrega o histórico de avaliações da API e exibe na tabela.
+ * Carrega o histórico de avaliações da API, aplicando os filtros preenchidos, e exibe na tabela.
  */
 const getAvaliacoes = async () => {
+    const nome = document.getElementById('filtro-nome').value.trim();
+    const resultado = document.getElementById('filtro-resultado').value;
+    const temFiltro = Boolean(nome || resultado);
+
+    // Sem filtros, busca todo o histórico; com filtros, usa a rota de busca
+    let url = `${API_URL}/avaliacoes`;
+    if (temFiltro) {
+        const parametros = new URLSearchParams();
+        if (nome) parametros.append('nome', nome);
+        if (resultado) parametros.append('resultado', resultado);
+        url = `${API_URL}/avaliacoes/busca?${parametros}`;
+    }
+
     try {
-        const response = await fetch(`${API_URL}/avaliacoes`);
+        const response = await fetch(url);
         if (!response.ok) throw new Error('Não foi possível carregar o histórico.');
 
         const { avaliacoes } = await response.json();
-        renderHistorico(avaliacoes);
+        renderHistorico(avaliacoes, temFiltro);
     } catch (error) {
         console.error('Erro ao buscar histórico:', error);
+    }
+};
+
+/**
+ * Remove todas as avaliações do histórico.
+ */
+const deleteTodasAvaliacoes = async () => {
+    if (!confirm('Tem certeza que deseja remover TODAS as avaliações do histórico?')) return;
+
+    try {
+        const response = await fetch(`${API_URL}/avaliacoes`, { method: 'DELETE' });
+        if (!response.ok) throw new Error('Não foi possível remover o histórico.');
+        getAvaliacoes(); // Atualiza o histórico
+    } catch (error) {
+        console.error('Erro ao remover histórico:', error);
+        alert('Erro ao remover o histórico.');
     }
 };
 
@@ -122,11 +151,18 @@ const mostrarResultado = (avaliacao) => {
 
 /**
  * Monta a tabela do histórico. Usa textContent para exibir os textos com segurança.
+ * @param {Array} avaliacoes - As avaliações a exibir.
+ * @param {boolean} temFiltro - Indica se a lista foi filtrada (muda a mensagem de lista vazia).
  */
-const renderHistorico = (avaliacoes) => {
+const renderHistorico = (avaliacoes, temFiltro) => {
     const tabela = document.getElementById('historico');
     tabela.innerHTML = ''; // Limpa a tabela antes de adicionar as linhas
-    document.getElementById('historico-vazio').classList.toggle('d-none', avaliacoes.length > 0);
+
+    const mensagemVazio = document.getElementById('historico-vazio');
+    mensagemVazio.textContent = temFiltro
+        ? 'Nenhuma avaliação encontrada com os filtros informados.'
+        : 'Nenhuma avaliação realizada ainda.';
+    mensagemVazio.classList.toggle('d-none', avaliacoes.length > 0);
 
     avaliacoes.forEach(avaliacao => {
         const linha = tabela.insertRow();
@@ -157,7 +193,28 @@ const renderHistorico = (avaliacoes) => {
   Inicialização da página
   ======================================================================================
 */
+let debounceTimer; // Variável para controlar o timer do debounce da busca por nome
+
+/**
+ * Limpa os filtros do histórico e recarrega a lista completa.
+ */
+const limparFiltros = () => {
+    document.getElementById('filtro-nome').value = '';
+    document.getElementById('filtro-resultado').value = '';
+    getAvaliacoes();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('form-avaliacao').addEventListener('submit', postAvaliacao);
+    document.getElementById('btn-remover-todos').addEventListener('click', deleteTodasAvaliacoes);
+    document.getElementById('btn-limpar-filtros').addEventListener('click', limparFiltros);
+    document.getElementById('filtro-resultado').addEventListener('change', getAvaliacoes);
+
+    // Debounce: espera o usuário parar de digitar por 300 ms antes de buscar na API
+    document.getElementById('filtro-nome').addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(getAvaliacoes, 300);
+    });
+
     getAvaliacoes();
 });

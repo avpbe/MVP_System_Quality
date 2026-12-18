@@ -44,7 +44,9 @@ api/
 |---|---|---|
 | `POST` | `/avaliacao` | Recebe o nome e as 6 características de um carro, faz a predição com o modelo e salva no histórico |
 | `GET` | `/avaliacoes` | Retorna o histórico de avaliações, da mais recente para a mais antiga |
+| `GET` | `/avaliacoes/busca?nome=&resultado=` | Busca no histórico por parte do nome do carro e/ou pelo resultado (filtros opcionais) |
 | `DELETE` | `/avaliacao?id=` | Remove uma avaliação do histórico |
+| `DELETE` | `/avaliacoes` | Remove todas as avaliações do histórico |
 
 ---
 
@@ -79,6 +81,8 @@ O servidor estará rodando em `http://127.0.0.1:5000`.
 Com a API em execução, acesse a documentação interativa do Swagger no navegador:
 
 **http://127.0.0.1:5000/openapi**
+
+O `flask run` não abre o navegador sozinho: é preciso digitar o endereço acima (o endereço `http://127.0.0.1:5000/` também redireciona para a documentação).
 
 ### 4. Executando os Testes do Modelo
 

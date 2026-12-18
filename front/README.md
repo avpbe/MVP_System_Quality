@@ -6,7 +6,8 @@ Interface web do sistema de avaliação de carros, desenvolvida com HTML, CSS e 
 
 - Formulário com o **nome do carro** e as 6 características usadas pelo modelo (preço, manutenção, portas, passageiros, porta-malas e segurança);
 - Exibição do resultado da avaliação feita pelo modelo de machine learning (*Inaceitável*, *Aceitável*, *Bom* ou *Muito bom*);
-- **Histórico** de avaliações, com a opção de remover itens.
+- **Histórico** de avaliações, com a opção de remover um item ou todos;
+- **Filtros** do histórico por nome do carro (busca parcial, feita enquanto o usuário digita) e por avaliação.
 
 ## Estrutura
 

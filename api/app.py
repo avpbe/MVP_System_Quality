@@ -5,8 +5,8 @@ from flask_cors import CORS
 from model import Session, Avaliacao, ResultadoAvaliacao
 from ml_model import PreProcessador, Modelo
 from schemas import (
-    AvaliacaoSchema, AvaliacaoBuscaSchema, AvaliacaoViewSchema, ListagemAvaliacoesSchema,
-    AvaliacaoDelSchema, apresenta_avaliacoes, ErrorSchema
+    AvaliacaoSchema, AvaliacaoBuscaSchema, AvaliacaoFiltroSchema, AvaliacaoViewSchema, ListagemAvaliacoesSchema,
+    AvaliacaoDelSchema, HistoricoDelSchema, apresenta_avaliacoes, ErrorSchema
 )
 
 info = Info(title="MVP - API de Avaliação de Carros", version="1.0.0")
@@ -98,6 +98,44 @@ def del_avaliacao(query: AvaliacaoBuscaSchema):
         return {"message": "Avaliação removida", "id": query.id}, 200
     else:
         return {"message": "Avaliação não encontrada na base."}, 404
+
+
+# Rota para buscar avaliações no histórico com filtros
+@app.get('/avaliacoes/busca', tags=[avaliacao_tag],
+         responses={"200": ListagemAvaliacoesSchema})
+def search_avaliacoes(query: AvaliacaoFiltroSchema):
+    """Faz a busca no histórico filtrando por parte do nome do carro e/ou pelo resultado
+    """
+    session = Session()
+    try:
+        consulta = session.query(Avaliacao)
+        # Aplica somente os filtros que foram informados
+        if query.nome:
+            # 'ilike' faz a busca parcial e sem diferenciar maiúsculas e minúsculas
+            consulta = consulta.filter(Avaliacao.nome.ilike(f'%{query.nome.strip()}%'))
+        if query.resultado:
+            consulta = consulta.filter(Avaliacao.resultado == query.resultado)
+
+        avaliacoes = consulta.order_by(Avaliacao.data_insercao.desc()).all()
+        return apresenta_avaliacoes(avaliacoes), 200
+    finally:
+        session.close()
+
+
+# Rota para remover todo o histórico
+@app.delete('/avaliacoes', tags=[avaliacao_tag],
+            responses={"200": HistoricoDelSchema})
+def del_avaliacoes():
+    """Remove todas as avaliações do histórico
+    """
+    session = Session()
+    try:
+        count = session.query(Avaliacao).delete()
+        session.commit()
+    finally:
+        session.close()
+
+    return {"message": "Histórico removido", "quantidade": count}, 200
 
 
 if __name__ == '__main__':

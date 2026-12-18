@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, List
+from typing import Any, List, Optional
 from datetime import datetime
 from model import NivelPreco, Portas, Passageiros, PortaMalas, Seguranca, ResultadoAvaliacao
 
@@ -18,6 +18,12 @@ class AvaliacaoSchema(BaseModel):
 class AvaliacaoBuscaSchema(BaseModel):
     """ Define como deve ser a busca de uma avaliação, feita pelo id. """
     id: int = 1
+
+
+class AvaliacaoFiltroSchema(BaseModel):
+    """ Define os filtros da busca no histórico. Todos os campos são opcionais. """
+    nome: Optional[str] = None
+    resultado: Optional[ResultadoAvaliacao] = None
 
 
 class AvaliacaoViewSchema(BaseModel):
@@ -45,6 +51,12 @@ class AvaliacaoDelSchema(BaseModel):
     """ Define como deve ser a estrutura do dado retornado após uma remoção. """
     message: str
     id: int
+
+
+class HistoricoDelSchema(BaseModel):
+    """ Define como deve ser o retorno após a remoção de todo o histórico. """
+    message: str
+    quantidade: int
 
 
 def apresenta_avaliacoes(avaliacoes: List[Any]):
