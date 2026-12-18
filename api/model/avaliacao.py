@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, Float, DateTime
 from sqlalchemy import Enum as SQLAlchemyEnum
 from datetime import datetime
 import enum
@@ -50,7 +50,11 @@ class Avaliacao(Base):
     __tablename__ = 'avaliacao'
 
     id = Column(Integer, primary_key=True)
-    nome = Column(String(100), nullable=False)
+    marca = Column(String(100), nullable=False)
+    modelo = Column(String(100), nullable=False)
+
+    # Preço médio da FIPE no último ano do modelo (vazio quando o carro não é encontrado na FIPE)
+    valor_fipe = Column(Float, nullable=True)
 
     # Características do carro
     buying = Column(SQLAlchemyEnum(NivelPreco), nullable=False)
@@ -64,8 +68,10 @@ class Avaliacao(Base):
     resultado = Column(SQLAlchemyEnum(ResultadoAvaliacao), nullable=False)
     data_insercao = Column(DateTime, default=datetime.now)
 
-    def __init__(self, nome, buying, maint, doors, persons, lug_boot, safety, resultado):
-        self.nome = nome
+    def __init__(self, marca, modelo, valor_fipe, buying, maint, doors, persons, lug_boot, safety, resultado):
+        self.marca = marca
+        self.modelo = modelo
+        self.valor_fipe = valor_fipe
         self.buying = buying
         self.maint = maint
         self.doors = doors

@@ -25,10 +25,25 @@
                     <div class="card-body p-4">
                         <h2 class="h5 card-title mb-3">Características do carro</h2>
                         <form id="form-avaliacao">
-                            <div class="mb-3">
-                                <label for="nome" class="form-label">Nome do carro</label>
-                                <input type="text" class="form-control" id="nome" maxlength="100"
-                                    placeholder="Ex.: Fiat Argo 1.0" required>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="marca" class="form-label">Marca</label>
+                                    <input type="text" class="form-control" id="marca" list="lista-marcas"
+                                        maxlength="100" placeholder="Ex.: Fiat" autocomplete="off" required>
+                                    <datalist id="lista-marcas"></datalist>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="modelo" class="form-label">Modelo</label>
+                                    <input type="text" class="form-control" id="modelo" list="lista-modelos"
+                                        maxlength="100" placeholder="Ex.: Argo" autocomplete="off" required>
+                                    <datalist id="lista-modelos"></datalist>
+                                </div>
+                                <div class="col-12">
+                                    <label for="valor-fipe" class="form-label">Valor FIPE (preço médio)</label>
+                                    <input type="text" class="form-control" id="valor-fipe" readonly
+                                        placeholder="Preenchido automaticamente">
+                                    <div class="form-text" id="info-fipe">Escolha uma marca e um modelo da lista para consultar a FIPE.</div>
+                                </div>
                             </div>
 
                             <div class="row g-3">
@@ -113,12 +128,36 @@
         <!-- Histórico de avaliações -->
         <div class="card custom-card mb-5">
             <div class="card-body p-4">
-                <h2 class="h5 card-title mb-3">Histórico de avaliações</h2>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 card-title mb-0">Histórico de avaliações</h2>
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="btn-remover-todos">Remover todos</button>
+                </div>
+
+                <!-- Filtros do histórico -->
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="filtro-nome" placeholder="Buscar por marca ou modelo">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select" id="filtro-resultado">
+                            <option value="">Todas as avaliações</option>
+                            <option value="unacc">Inaceitável</option>
+                            <option value="acc">Aceitável</option>
+                            <option value="good">Bom</option>
+                            <option value="vgood">Muito bom</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-outline-secondary w-100" id="btn-limpar-filtros">Limpar filtros</button>
+                    </div>
+                </div>
+
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead>
                             <tr>
                                 <th>Carro</th>
+                                <th>Valor FIPE</th>
                                 <th>Preço</th>
                                 <th>Manutenção</th>
                                 <th>Portas</th>
@@ -133,7 +172,7 @@
                         <tbody id="historico"></tbody>
                     </table>
                 </div>
-                <p id="historico-vazio" class="text-muted text-center mt-3 mb-0 d-none">Nenhuma avaliação realizada ainda.</p>
+                <p id="historico-vazio" class="text-muted text-center mt-3 mb-0 d-none"></p>
             </div>
         </div>
     </main>

@@ -49,7 +49,7 @@ Esta seção discute como as boas práticas de Desenvolvimento de Software Segur
 
 ### Os dados do problema
 
-O dataset *Car Evaluation* não contém dados pessoais: cada linha descreve apenas as características de um carro. Além disso, o modelo precisa somente dessas 6 características para fazer a avaliação, e nunca da identidade de quem está usando o sistema. Esse é um exemplo do princípio da **minimização de dados** (e de *privacy by design*): o sistema coleta apenas o necessário para cumprir o seu objetivo. Hoje, o único dado livre informado pelo usuário é o nome do carro.
+O dataset *Car Evaluation* não contém dados pessoais: cada linha descreve apenas as características de um carro. Além disso, o modelo precisa somente dessas 6 características para fazer a avaliação, e nunca da identidade de quem está usando o sistema. Esse é um exemplo do princípio da **minimização de dados** (e de *privacy by design*): o sistema coleta apenas o necessário para cumprir o seu objetivo. Hoje, os únicos dados livres informados pelo usuário são a marca e o modelo do carro. A consulta à API externa da FIPE também envia apenas esses dados, sem nenhuma informação de quem está usando o sistema.
 
 ### Se o sistema evoluir para dados pessoais
 
@@ -64,7 +64,7 @@ Um cuidado específico de machine learning: o **arquivo do modelo também pode c
 
 ### Boas práticas já aplicadas na aplicação
 
-- **Validação das entradas:** os schemas Pydantic aceitam apenas os valores conhecidos para cada característica e limitam o nome do carro a 100 caracteres. Uma requisição com um valor inválido (ex.: `"buying": "barato"`) é recusada com erro 422 antes de chegar ao modelo;
+- **Validação das entradas:** os schemas Pydantic aceitam apenas os valores conhecidos para cada característica e limitam a marca e o modelo a 100 caracteres. Uma requisição com um valor inválido (ex.: `"buying": "barato"`) é recusada com erro 422 antes de chegar ao modelo;
 - **Proteção contra XSS:** o front-end exibe os textos digitados pelo usuário com `textContent`, e não como HTML. Assim, um nome como `<script>...</script>` é mostrado como texto e não é executado;
 - **Proteção contra SQL Injection:** o acesso ao banco é feito pelo SQLAlchemy, que monta consultas parametrizadas, sem concatenar textos do usuário em comandos SQL;
 - **Origem confiável do modelo:** carregar um arquivo `.pkl` pode executar código. Por isso, a API carrega apenas o modelo gerado pelo próprio projeto, armazenado no repositório, com a versão do Scikit-Learn fixada no `Pipfile`;
@@ -82,7 +82,7 @@ Um cuidado específico de machine learning: o **arquivo do modelo também pode c
 ## Próximos passos
 
 - Exibir, para cada opção do formulário, valores reais de referência (ex.: faixa de preço em reais, custo de manutenção mensal e porta-malas em litros);
-- Pesquisar uma API externa com dados de carros (nome/modelo, portas, passageiros e porta-malas) para preencher o formulário automaticamente.
+- Usar o valor FIPE para sugerir automaticamente a opção de preço de compra (`buying`), depois de definir as faixas em reais de cada categoria.
 
 ## Notebook de machine learning
 

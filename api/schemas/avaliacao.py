@@ -1,12 +1,13 @@
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, List
+from typing import Any, List, Optional
 from datetime import datetime
 from model import NivelPreco, Portas, Passageiros, PortaMalas, Seguranca, ResultadoAvaliacao
 
 
 class AvaliacaoSchema(BaseModel):
     """ Define como um novo carro a ser avaliado deve ser representado """
-    nome: str = Field("Fiat Argo", min_length=1, max_length=100)
+    marca: str = Field("Fiat", min_length=1, max_length=100)
+    modelo: str = Field("ARGO", min_length=1, max_length=100)
     buying: NivelPreco = NivelPreco.MEDIO
     maint: NivelPreco = NivelPreco.BAIXO
     doors: Portas = Portas.QUATRO
@@ -20,12 +21,20 @@ class AvaliacaoBuscaSchema(BaseModel):
     id: int = 1
 
 
+class AvaliacaoFiltroSchema(BaseModel):
+    """ Define os filtros da busca no histórico. Todos os campos são opcionais. """
+    nome: Optional[str] = None  # busca em "marca modelo"
+    resultado: Optional[ResultadoAvaliacao] = None
+
+
 class AvaliacaoViewSchema(BaseModel):
     """ Define como uma avaliação será retornada, incluindo o resultado do modelo. """
     model_config = ConfigDict(from_attributes=True)
 
     id: int = 1
-    nome: str = "Fiat Argo"
+    marca: str = "Fiat"
+    modelo: str = "ARGO"
+    valor_fipe: Optional[float] = 85000.0
     buying: NivelPreco = NivelPreco.MEDIO
     maint: NivelPreco = NivelPreco.BAIXO
     doors: Portas = Portas.QUATRO
@@ -45,6 +54,12 @@ class AvaliacaoDelSchema(BaseModel):
     """ Define como deve ser a estrutura do dado retornado após uma remoção. """
     message: str
     id: int
+
+
+class HistoricoDelSchema(BaseModel):
+    """ Define como deve ser o retorno após a remoção de todo o histórico. """
+    message: str
+    quantidade: int
 
 
 def apresenta_avaliacoes(avaliacoes: List[Any]):
