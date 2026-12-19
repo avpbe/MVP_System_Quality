@@ -147,6 +147,11 @@ const mostrarResultado = (avaliacao) => {
     const badge = document.getElementById('resultado-badge');
     badge.textContent = classe.texto;
     badge.className = `badge resultado-badge classe-${avaliacao.resultado}`;
+
+    // Destaca na legenda a posição do resultado na escala
+    document.querySelectorAll('#legenda .badge').forEach(item => {
+        item.classList.toggle('apagada', item.dataset.classe !== avaliacao.resultado);
+    });
 };
 
 /**

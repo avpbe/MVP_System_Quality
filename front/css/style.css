@@ -19,6 +19,9 @@ body {
     padding: 0.6rem 1.4rem;
 }
 
+/* Legenda: depois de uma avaliação, as outras classes ficam apagadas para destacar o resultado */
+#legenda .badge.apagada { opacity: 0.3; }
+
 /* Cores de cada classe prevista pelo modelo */
 .classe-unacc { background-color: #dc3545; }
 .classe-acc { background-color: #fd7e14; }
